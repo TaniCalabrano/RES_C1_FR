@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resolución · Control N°4: Continuidad, Límites y Análisis de Funciones</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --ink:#1a1a1a; --paper:#ffffff; --bg:#eceff3;
+    --blue:#2b5fb0; --blue-bg:#eef4fc;
+    --orange:#c46a10; --orange-bg:#fdf3e7;
+    --green:#3c8c46; --green-bg:#eef8f0;
+    --purple:#7a3f9c; --purple-bg:#f6eefb;
+    --teal:#1f8a8a; --teal-bg:#e9f6f6;
+    --gray-frame:#222; --gray-bg:#f5f5f5; --gray-head:#3a3a3a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Latin Modern Roman","Georgia",serif;
+    line-height:1.5; padding:24px 12px;
+  }
+  .sheet{
+    max-width:900px; margin:0 auto 28px; background:var(--paper);
+    border-radius:10px; box-shadow:0 6px 26px rgba(0,0,0,.12);
+    padding:30px 34px 38px;
+  }
+  .topbar{
+    display:flex; justify-content:space-between; font-size:.82rem;
+    font-weight:700; border-bottom:1px solid #999; padding-bottom:6px; margin-bottom:18px;
+  }
+  h1.title{ text-align:center; font-size:1.5rem; margin:6px 0 22px; letter-spacing:.3px; }
+  h2.prob{ font-size:1.28rem; margin:30px 0 6px; border-bottom:2px solid #ddd; padding-bottom:4px; }
+  .stmt{ margin:8px 0 14px; }
+  .center-eq{ margin:16px 0; text-align:center; }
+  ol.items{ margin:6px 0 6px 4px; padding-left:22px; }
+  ol.items li{ margin:5px 0; }
+
+  .tcb{ border-radius:8px; margin:18px 0; overflow:hidden; border:1.4px solid var(--gray-frame); }
+  .tcb-title{
+    font-weight:700; font-size:.95rem; padding:7px 14px; color:#fff;
+    background:var(--gray-head); display:flex; align-items:center; gap:10px;
+  }
+  .tcb-body{ background:var(--gray-bg); padding:16px 18px; }
+  .tcb.blue{ border-color:var(--blue); } .tcb.blue .tcb-title{ background:var(--blue); } .tcb.blue .tcb-body{ background:var(--blue-bg); }
+  .tcb.orange{ border-color:var(--orange); } .tcb.orange .tcb-title{ background:var(--orange); } .tcb.orange .tcb-body{ background:var(--orange-bg); }
+  .tcb.green{ border-color:var(--green); } .tcb.green .tcb-title{ background:var(--green); } .tcb.green .tcb-body{ background:var(--green-bg); }
+  .tcb.purple{ border-color:var(--purple); } .tcb.purple .tcb-title{ background:var(--purple); } .tcb.purple .tcb-body{ background:var(--purple-bg); }
+  .tcb.teal{ border-color:var(--teal); } .tcb.teal .tcb-title{ background:var(--teal); } .tcb.teal .tcb-body{ background:var(--teal-bg); }
+  .note p{ margin:.5em 0; }
+
+  .controls{
+    margin-left:auto; display:flex; gap:6px; align-items:center;
+  }
+  .controls button{
+    font:inherit; font-size:.78rem; font-weight:700; cursor:pointer;
+    border:none; border-radius:6px; padding:4px 11px; color:#fff;
+    background:rgba(255,255,255,.22); transition:background .15s;
+  }
+  .controls button:hover{ background:rgba(255,255,255,.36); }
+  .controls .prog{ font-size:.72rem; opacity:.9; min-width:46px; text-align:right; }
+
+  .step{
+    margin:11px 0; padding:9px 13px; border-left:3px solid #cfcfcf;
+    background:rgba(255,255,255,.55); border-radius:4px;
+    opacity:0; transform:translateY(7px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .step.shown{ opacity:1; transform:none; }
+  .step .lbl{ font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:#666; display:block; margin-bottom:3px; }
+  .blue .step{ border-left-color:var(--blue); }
+  .orange .step{ border-left-color:var(--orange); }
+  .green .step{ border-left-color:var(--green); }
+  .purple .step{ border-left-color:var(--purple); }
+  .teal .step{ border-left-color:var(--teal); }
+  .step .typed{ display:inline; }
+  .caret{ display:inline-block; width:2px; height:1em; background:var(--ink); margin-left:1px; vertical-align:-.15em; animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{opacity:0} }
+
+  .final{ margin-top:12px; padding:10px 14px; border:1.5px dashed #888; border-radius:6px; background:rgba(255,255,255,.7); text-align:center; }
+  .hint{ font-size:.82rem; color:#777; font-style:italic; margin-top:4px; }
+  .katex{ font-size:1.02em; }
+
+  /* Tabla de signos */
+  .sign-table{ border-collapse:collapse; margin:10px auto; font-size:.93rem; }
+  .sign-table th, .sign-table td{ border:1px solid #bbb; padding:5px 12px; text-align:center; }
+  .sign-table th{ background:#e8e8e8; }
+
+  /* División sintética */
+  .ruffini{ font-family: monospace; font-size: 1rem; background:#fff; border:1.5px solid #bbb; border-radius:6px; padding:14px 20px; display:inline-block; margin:10px auto; }
+  .ruffini table{ border-collapse:collapse; }
+  .ruffini td{ padding:3px 10px; text-align:right; }
+  .ruffini .divline td{ border-top:2px solid #333; }
+  .ruffini .root{ color:var(--purple); font-weight:bold; }
+
+  /* Gráfica p2 */
+  #graph2{ display:block; margin:0 auto; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="topbar">
+    <span>Complemento Matemático</span>
+    <span>Prof. Bastiani Calabrano Inostroza — Pauta de Resolución</span>
+  </div>
+  <h1 class="title">Control N°4: Continuidad, Límites y Análisis de Funciones — Resolución</h1>
+
+  <!-- ============ PROBLEMA 01 ============ -->
+  <h2 class="prob">Problema 01 (20 pts)</h2>
+  <div class="stmt">Considere la función definida por tramos:</div>
+  <div class="center-eq" data-tex="f(x)=\begin{cases}\dfrac{x^{2}-9}{x-3}, & \text{si } x < 3\\[8pt] ax+b, & \text{si } x = 3\\[4pt] \dfrac{2x^{2}-x-15}{x-3}, & \text{si } x > 3\end{cases}" data-display="1"></div>
+
+  <div class="tcb blue" id="p1">
+    <div class="tcb-title">Desarrollo — escritura paso a paso
+      <span class="controls"><button data-act="play">▶ Play</button><button data-act="pause">❚❚ Pause</button><button data-act="reset">⟲</button><span class="prog"></span></span>
+    </div>
+    <div class="tcb-body" data-steps>
+      <div class="step" data-lbl="Límite lateral izquierdo: factorizamos el numerador"
+        data-tex="\lim_{x\to 3^-}\frac{x^2-9}{x-3}=\lim_{x\to 3^-}\frac{(x-3)(x+3)}{x-3}=\lim_{x\to 3^-}(x+3)=6."></div>
+      <div class="step" data-lbl="Límite lateral derecho: factorizamos el numerador"
+        data-tex="2x^2-x-15=(2x+5)(x-3)\ \Rightarrow\ \lim_{x\to 3^+}\frac{(2x+5)(x-3)}{x-3}=\lim_{x\to 3^+}(2x+5)=11."></div>
+      <div class="step" data-lbl="Conclusión: los límites laterales son distintos"
+        data-tex="\lim_{x\to 3^-}f(x)=6\neq 11=\lim_{x\to 3^+}f(x)\ \Rightarrow\ \nexists\lim_{x\to 3}f(x)."></div>
+      <div class="step" data-lbl="Condición 1 de continuidad (existe el límite): FALLA"
+        data-tex="\text{Como el límite no existe, }f\text{ es discontinua en }x=3\text{ para todo par }(a,b)."></div>
+      <div class="step" data-lbl="Clasificación: discontinuidad de salto (esencial)"
+        data-tex="\text{Los límites laterales existen y son finitos pero distintos}\ \Rightarrow\ \textbf{discontinuidad de salto}."></div>
+      <div class="step" data-lbl="¿Existe algún (a,b) que la haga continua? NO."
+        data-tex="f(3)=3a+b\ \text{puede igualarse a cualquier valor, pero el límite bilateral no existe,}\\ \text{por lo que ningún par }(a,b)\text{ logra continuidad en }x=3."></div>
+    </div>
+    <div class="final" data-final
+      data-tex="\boxed{\ \lim_{x\to3^-}f(x)=6,\quad \lim_{x\to3^+}f(x)=11\quad\Rightarrow\quad \text{Discontinuidad de salto en }x=3\ \text{para todo }(a,b).\ }" data-display="1"></div>
+  </div>
+
+  <!-- ============ PROBLEMA 02 ============ -->
+  <h2 class="prob">Problema 02 (30 pts)</h2>
+  <div class="stmt">Determine los valores de \(a\) y \(b\) para que la siguiente función tenga límite en \(x=1\) y en \(x=2\). Luego esboce una gráfica.</div>
+  <div class="center-eq" data-tex="f(x)=\begin{cases}3x-a, & \text{si } x < 1\\[6pt]2x^{2}+bx+a, & \text{si }1\le x < 2\\[6pt]3x+1, & \text{si } x\ge 2\end{cases}" data-display="1"></div>
+
+  <div class="tcb orange" id="p2">
+    <div class="tcb-title">Desarrollo — escritura paso a paso
+      <span class="controls"><button data-act="play">▶ Play</button><button data-act="pause">❚❚ Pause</button><button data-act="reset">⟲</button><span class="prog"></span></span>
+    </div>
+    <div class="tcb-body" data-steps>
+      <div class="step" data-lbl="Condición en x = 1: límites laterales deben coincidir"
+        data-tex="\lim_{x\to1^-}f(x)=3(1)-a=3-a.\qquad \lim_{x\to1^+}f(x)=2(1)^2+b(1)+a=2+b+a."></div>
+      <div class="step" data-lbl="Igualamos en x = 1 → Ecuación (I)"
+        data-tex="3-a=2+b+a\ \Rightarrow\ 1=2a+b\ \Rightarrow\ \boxed{2a+b=1.} \qquad\text{(I)}"></div>
+      <div class="step" data-lbl="Condición en x = 2: límites laterales deben coincidir"
+        data-tex="\lim_{x\to2^-}f(x)=2(4)+2b+a=8+2b+a.\qquad \lim_{x\to2^+}f(x)=3(2)+1=7."></div>
+      <div class="step" data-lbl="Igualamos en x = 2 → Ecuación (II)"
+        data-tex="8+2b+a=7\ \Rightarrow\ \boxed{a+2b=-1.}\qquad\text{(II)}"></div>
+      <div class="step" data-lbl="Resolvemos el sistema (I) y (II)"
+        data-tex="\begin{cases}2a+b=1\\a+2b=-1\end{cases}\ \xrightarrow{(I)\times2-(II)}\ 3a=3\ \Rightarrow\ a=1."></div>
+      <div class="step" data-lbl="Sustituimos a = 1 para hallar b"
+        data-tex="2(1)+b=1\ \Rightarrow\ b=-1."></div>
+      <div class="step" data-lbl="Función resultante (verificamos límites)"
+        data-tex="f(x)=\begin{cases}3x-1, & x<1\\2x^2-x+1, & 1\le x<2\\3x+1, & x\ge2\end{cases}\quad f(x=1)=3(1)-1=2=2-1+1.\checkmark\quad f(x=2)=8-2+1=7=7.\checkmark"></div>
+    </div>
+    <div class="final" data-final
+      data-tex="\boxed{\ a=1,\quad b=-1\ }" data-display="1"></div>
+  </div>
+
+  <div class="tcb" style="margin-top:10px">
+    <div class="tcb-title">Gráfica de \(f(x)\) con \(a=1,\,b=-1\) <span style="font-weight:400;opacity:.85">(referencia)</span></div>
+    <div class="tcb-body" style="text-align:center">
+      <svg id="graph2" viewBox="0 0 520 360" width="100%" style="max-width:560px"></svg>
+    </div>
+  </div>
+
+  <!-- ============ PROBLEMA 03 ============ -->
+  <h2 class="prob">Problema 03 (30 pts)</h2>
+  <div class="stmt">Calcule los siguientes límites. En cada caso, <b>identifique la indeterminación</b> presentada, aplique la técnica algebraica correspondiente y simplifique antes de evaluar.</div>
+
+  <!-- ÍTEM A -->
+  <div class="stmt"><b>a)</b></div>
+  <div class="center-eq" data-tex="\lim_{x\to -2}\ \dfrac{x^{2}+5x+6}{x^{2}+3x+2}" data-display="1"></div>
+
+  <div class="tcb green" id="p3a">
+    <div class="tcb-title">Ítem a) — Factorización
+      <span class="controls"><button data-act="play">▶ Play</button><button data-act="pause">❚❚ Pause</button><button data-act="reset">⟲</button><span class="prog"></span></span>
+    </div>
+    <div class="tcb-body" data-steps>
+      <div class="step" data-lbl="Verificamos la indeterminación"
+        data-tex="\text{Evaluando }x=-2:\quad\frac{4-10+6}{4-6+2}=\frac{0}{0}\quad\Rightarrow\quad\tfrac{0}{0}."></div>
+      <div class="step" data-lbl="Factorizamos el numerador"
+        data-tex="x^2+5x+6=(x+2)(x+3)."></div>
+      <div class="step" data-lbl="Factorizamos el denominador"
+        data-tex="x^2+3x+2=(x+2)(x+1)."></div>
+      <div class="step" data-lbl="Cancelamos el factor común (x+2) con x ≠ −2"
+        data-tex="\frac{(x+2)(x+3)}{(x+2)(x+1)}=\frac{x+3}{x+1}."></div>
+      <div class="step" data-lbl="Evaluamos el límite"
+        data-tex="\lim_{x\to-2}\frac{x+3}{x+1}=\frac{-2+3}{-2+1}=\frac{1}{-1}=-1."></div>
+    </div>
+    <div class="final" data-final
+      data-tex="\boxed{\ \lim_{x\to -2}\dfrac{x^2+5x+6}{x^2+3x+2}=-1\ }" data-display="1"></div>
+  </div>
+
+  <!-- ÍTEM B -->
+  <div class="stmt" style="margin-top:18px"><b>b)</b></div>
+  <div class="center-eq" data-tex="\lim_{x\to 5}\ \dfrac{\sqrt{x-1}-2}{x-5}" data-display="1"></div>
+
+  <div class="tcb teal" id="p3b">
+    <div class="tcb-title">Ítem b) — Racionalización
+      <span class="controls"><button data-act="play">▶ Play</button><button data-act="pause">❚❚ Pause</button><button data-act="reset">⟲</button><span class="prog"></span></span>
+    </div>
+    <div class="tcb-body" data-steps>
+      <div class="step" data-lbl="Verificamos la indeterminación"
+        data-tex="\text{Evaluando }x=5:\quad\frac{\sqrt{4}-2}{0}=\frac{0}{0}\quad\Rightarrow\quad\tfrac{0}{0}."></div>
+      <div class="step" data-lbl="Multiplicamos por el conjugado del numerador"
+        data-tex="\frac{\sqrt{x-1}-2}{x-5}\cdot\frac{\sqrt{x-1}+2}{\sqrt{x-1}+2}=\frac{(x-1)-4}{(x-5)(\sqrt{x-1}+2)}."></div>
+      <div class="step" data-lbl="Simplificamos el numerador"
+        data-tex="(x-1)-4=x-5."></div>
+      <div class="step" data-lbl="Cancelamos (x−5) con x ≠ 5"
+        data-tex="\frac{x-5}{(x-5)(\sqrt{x-1}+2)}=\frac{1}{\sqrt{x-1}+2}."></div>
+      <div class="step" data-lbl="Evaluamos el límite"
+        data-tex="\lim_{x\to5}\frac{1}{\sqrt{x-1}+2}=\frac{1}{\sqrt{4}+2}=\frac{1}{4}."></div>
+    </div>
+    <div class="final" data-final
+      data-tex="\boxed{\ \lim_{x\to 5}\dfrac{\sqrt{x-1}-2}{x-5}=\dfrac{1}{4}\ }" data-display="1"></div>
+  </div>
+
+  <!-- ============ PROBLEMA 04 ============ -->
+  <h2 class="prob">Problema 04 (20 pts)</h2>
+  <div class="stmt">Calcule el siguiente límite aplicando <b>división sintética</b>:</div>
+  <div class="center-eq" data-tex="\lim_{t\to -2}\ \dfrac{2t^{3}-2t^{2}-4t+16}{t+2}" data-display="1"></div>
+
+  <div class="tcb purple" id="p4">
+    <div class="tcb-title">Desarrollo — División Sintética (Ruffini)
+      <span class="controls"><button data-act="play">▶ Play</button><button data-act="pause">❚❚ Pause</button><button data-act="reset">⟲</button><span class="prog"></span></span>
+    </div>
+    <div class="tcb-body" data-steps>
+      <div class="step" data-lbl="Verificamos la indeterminación"
+        data-tex="\text{Evaluando }t=-2:\quad\frac{2(-8)-2(4)-4(-2)+16}{0}=\frac{-16-8+8+16}{0}=\frac{0}{0}."></div>
+      <div class="step" data-lbl="Dividimos 2t³ − 2t² − 4t + 16 entre (t + 2), es decir, raíz t = −2"
+        data-tex="\text{Coeficientes del dividendo: }[2,\,-2,\,-4,\,16].\quad\text{Raíz de la división: }r=-2."></div>
+      <div class="step" data-lbl="Esquema de Ruffini — Bajada y multiplicaciones"
+        data-tex="\begin{array}{r|rrrr}-2 & 2 & -2 & -4 & 16\\ & & -4 & 12 & -16\\\hline & 2 & -6 & 8 & 0\end{array}"></div>
+      <div class="step" data-lbl="El cociente es 2t² − 6t + 8 y el residuo es 0"
+        data-tex="2t^3-2t^2-4t+16=(t+2)(2t^2-6t+8)."></div>
+      <div class="step" data-lbl="Cancelamos (t + 2) con t ≠ −2"
+        data-tex="\frac{(t+2)(2t^2-6t+8)}{t+2}=2t^2-6t+8."></div>
+      <div class="step" data-lbl="Evaluamos en t = −2"
+        data-tex="\lim_{t\to-2}(2t^2-6t+8)=2(4)-6(-2)+8=8+12+8=28."></div>
+    </div>
+    <div class="final" data-final
+      data-tex="\boxed{\ \lim_{t\to -2}\dfrac{2t^{3}-2t^{2}-4t+16}{t+2}=28\ }" data-display="1"></div>
+  </div>
+
+  <p class="hint">Pauta generada como apoyo docente. P1 ilustra que una función por tramos puede ser insanable aunque \(f(3)\) sea definible; P2 entrena sistemas \(2\times2\) desde condiciones de límite bilateral; P3 contrasta la factorización (raíz racional) con la racionalización (raíz irracional); P4 consolida la división sintética como herramienta para eliminar indeterminaciones polinomiales.</p>
+</div>
+
+<script>
+// ---- render estático ----
+function renderStatic(el){
+  const tex=el.getAttribute('data-tex');
+  const disp=el.getAttribute('data-display')==='1';
+  try{ katex.render(tex,el,{displayMode:disp,throwOnError:false}); }
+  catch(e){ el.textContent=tex; }
+}
+document.querySelectorAll('.center-eq[data-tex]').forEach(renderStatic);
+document.querySelectorAll('[data-final]').forEach(el=>{ el.style.opacity=0; renderStatic(el); });
+if(window.renderMathInElement){
+  document.querySelectorAll('.stmt,.note,.hint,.tcb-title').forEach(el=>{
+    renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+  });
+}
+
+// ---- Stepper ----
+class Stepper{
+  constructor(box){
+    this.box=box;
+    this.steps=[...box.querySelectorAll('.step')];
+    this.final=box.querySelector('[data-final]');
+    this.prog=box.querySelector('.prog');
+    this.i=0; this.timer=null; this.playing=false;
+    this.steps.forEach(s=>{
+      const lbl=document.createElement('span'); lbl.className='lbl';
+      lbl.innerHTML=s.getAttribute('data-lbl');
+      if(window.renderMathInElement){ renderMathInElement(lbl,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false}); }
+      const tex=document.createElement('span'); tex.className='typed';
+      s.appendChild(lbl); s.appendChild(tex);
+      s._lbl=lbl; s._tex=tex; s._full=s.getAttribute('data-tex');
+      s._disp=s.getAttribute('data-display')==='1';
+    });
+    this.updateProg();
+    box.querySelectorAll('.controls button').forEach(b=>{
+      b.addEventListener('click',()=>this.act(b.getAttribute('data-act')));
+    });
+  }
+  updateProg(){ if(this.prog) this.prog.textContent=`${Math.min(this.i,this.steps.length)}/${this.steps.length}`; }
+  act(a){ if(a==='play') this.play(); else if(a==='pause') this.pause(); else this.reset(); }
+  play(){
+    if(this.playing) return;
+    if(this.i>=this.steps.length){ this.showFinal(); return; }
+    this.playing=true; this.next();
+  }
+  pause(){
+    this.playing=false;
+    if(this.timer){ clearTimeout(this.timer); cancelAnimationFrame(this.timer); this.timer=null; }
+    if(this._active){ this.finishTyping(this._active); }
+  }
+  reset(){
+    this.pause(); this.i=0; this._active=null;
+    this.steps.forEach(s=>{ s.classList.remove('shown'); s._tex.innerHTML=''; s._tex.style.clipPath='none'; s._tex.style.webkitClipPath='none'; });
+    if(this.final) this.final.style.opacity=0;
+    this.updateProg();
+  }
+  next(){
+    if(!this.playing) return;
+    if(this.i>=this.steps.length){ this.playing=false; this.showFinal(); return; }
+    const s=this.steps[this.i]; s.classList.add('shown');
+    this.type(s);
+  }
+  type(s){
+    this._active=s;
+    try{ katex.render(s._full,s._tex,{displayMode:s._disp,throwOnError:false}); }
+    catch(e){ s._tex.textContent=s._full; }
+    const node=s._tex;
+    node.style.clipPath='inset(0 100% 0 0)';
+    node.style.webkitClipPath='inset(0 100% 0 0)';
+    const caret=document.createElement('span'); caret.className='caret';
+    node.appendChild(caret);
+    const dur=Math.min(2600,Math.max(650,s._full.length*16));
+    const start=performance.now();
+    const animate=(now)=>{
+      if(!this.playing) return;
+      let p=Math.min(1,(now-start)/dur);
+      const inset=(100-p*100).toFixed(1);
+      node.style.clipPath=`inset(0 ${inset}% 0 0)`;
+      node.style.webkitClipPath=`inset(0 ${inset}% 0 0)`;
+      if(p<1){ this.timer=requestAnimationFrame(animate); }
+      else{
+        node.style.clipPath='none'; node.style.webkitClipPath='none';
+        if(caret.parentNode) caret.remove();
+        this._active=null; this.i++; this.updateProg();
+        this.timer=setTimeout(()=>this.next(),380);
+      }
+    };
+    this.timer=requestAnimationFrame(animate);
+  }
+  finishTyping(s){
+    try{ katex.render(s._full,s._tex,{displayMode:s._disp,throwOnError:false}); }
+    catch(e){ s._tex.textContent=s._full; }
+    s._tex.style.clipPath='none'; s._tex.style.webkitClipPath='none';
+    this._active=null;
+  }
+  showFinal(){ if(this.final){ this.final.style.transition='opacity .5s'; this.final.style.opacity=1; } }
+}
+
+['p1','p2','p3a','p3b','p4'].forEach(id=>{
+  const box=document.getElementById(id); if(box) new Stepper(box);
+});
+
+// ---- Gráfica Problema 02: f(x) por tramos con a=1, b=-1 ----
+(function(){
+  const svg=document.getElementById('graph2'); if(!svg) return;
+  const W=520,H=360,pad=38;
+  const xmin=-0.5,xmax=3.5,ymin=-1.5,ymax=11;
+  const X=x=>pad+(x-xmin)/(xmax-xmin)*(W-2*pad);
+  const Y=y=>H-pad-(y-ymin)/(ymax-ymin)*(H-2*pad);
+  const ns='http://www.w3.org/2000/svg';
+  function line(x1,y1,x2,y2,st){const l=document.createElementNS(ns,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);for(const k in st)l.setAttribute(k,st[k]);svg.appendChild(l);}
+  function dot(x,y,c,fill,r){const d=document.createElementNS(ns,'circle');d.setAttribute('cx',X(x));d.setAttribute('cy',Y(y));d.setAttribute('r',r||4.5);d.setAttribute('fill',fill||c);d.setAttribute('stroke',c);d.setAttribute('stroke-width',1.8);svg.appendChild(d);}
+  function txt(x,y,s,col,size){const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('fill',col||'#444');t.setAttribute('font-size',size||11);t.setAttribute('font-family','Georgia,serif');t.textContent=s;svg.appendChild(t);}
+
+  // clipPath para que las curvas no salgan del área de graficación
+  const defs=document.createElementNS(ns,'defs');
+  const clip=document.createElementNS(ns,'clipPath'); clip.setAttribute('id','plotArea');
+  const clipRect=document.createElementNS(ns,'rect');
+  clipRect.setAttribute('x',pad); clipRect.setAttribute('y',pad);
+  clipRect.setAttribute('width',W-2*pad); clipRect.setAttribute('height',H-2*pad);
+  clip.appendChild(clipRect); defs.appendChild(clip); svg.appendChild(defs);
+
+  // grid
+  for(let gx=0;gx<=3;gx++){ line(X(gx),pad,X(gx),H-pad,{stroke:'#e2e2e2','stroke-width':1}); }
+  for(let gy=0;gy<=10;gy+=2){ line(pad,Y(gy),W-pad,Y(gy),{stroke:'#e2e2e2','stroke-width':1}); }
+
+  // axes
+  line(X(xmin),Y(0),X(xmax),Y(0),{stroke:'#333','stroke-width':1.8});
+  line(X(0),Y(ymin),X(0),Y(ymax),{stroke:'#333','stroke-width':1.8});
+  txt(X(xmax)-10,Y(0)-7,'x','#333',13);
+  txt(X(0)+6,Y(ymax)+14,'y','#333',13);
+  txt(X(0)-14,Y(0)+14,'0','#333',11);
+
+  // tick labels x
+  [1,2,3].forEach(v=>{ txt(X(v)-4,Y(0)+16,v,'#555',11); line(X(v),Y(0)-4,X(v),Y(0)+4,{stroke:'#555','stroke-width':1.2}); });
+  // tick labels y
+  [2,4,6,8,10].forEach(v=>{ txt(X(0)-24,Y(v)+4,v,'#555',11); line(X(0)-4,Y(v),X(0)+4,Y(v),{stroke:'#555','stroke-width':1.2}); });
+
+  function makePath(pts, color){
+    let d=''; pts.forEach((p,i)=>{ d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '; });
+    const path=document.createElementNS(ns,'path'); path.setAttribute('d',d);
+    path.setAttribute('fill','none'); path.setAttribute('stroke',color); path.setAttribute('stroke-width',2.6);
+    path.setAttribute('clip-path','url(#plotArea)');
+    svg.appendChild(path);
+  }
+
+  // Tramo 1: f(x)=3x-1 para x<1
+  { const pts=[];
+    for(let i=0;i<=80;i++){ const x=xmin+(1-xmin)*i/80; pts.push([X(x),Y(3*x-1)]); }
+    makePath(pts,'#2b5fb0');
+  }
+
+  // Tramo 2: f(x)=2x²-x+1 para 1≤x<2
+  // Tramo 2: f(x)=2x²-x+1 para 1≤x<2
+  { const pts=[];
+    for(let i=0;i<=80;i++){ const x=1+(2-1)*i/80; pts.push([X(x),Y(2*x*x-x+1)]); }
+    makePath(pts,'#3c8c46');
+  }
+
+  // Tramo 3: f(x)=3x+1 para x≥2
+  { const pts=[];
+    for(let i=0;i<=80;i++){ const x=2+(xmax-2)*i/80; pts.push([X(x),Y(3*x+1)]); }
+    makePath(pts,'#c46a10');
+  }
+
+  // Puntos de unión (límites coinciden → círculos rellenos)
+  // x=1: f(1⁻)=2, f(1)=2 → continuo
+  dot(1,2,'#2b5fb0','#2b5fb0');
+  // x=2: f(2⁻)=7, f(2)=7 → continuo
+  dot(2,7,'#3c8c46','#3c8c46');
+  dot(2,7,'#c46a10','none'); // círculo vacío naranja encima para mostrar que inicia el 3er tramo
+
+  // leyenda
+  txt(X(0.1),Y(2.5),'3x−1','#2b5fb0',11);
+  txt(X(1.2),Y(4.5),'2x²−x+1','#3c8c46',11);
+  txt(X(2.5),Y(7.2),'3x+1','#c46a10',11);
+})();
+</script>
+</body>
+</html>
